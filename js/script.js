@@ -402,6 +402,13 @@ const stylZabudowy = {
   fillOpacity: 0.6
 };
 
+const stylZabudowy2 = {
+  color: "#991b1b",
+  weight: 1,
+  fillColor: "#e63946",
+  fillOpacity: 0.6
+};
+
 const stylDrogi = {
   color: "#337ab7",
   weight: 3,
@@ -423,37 +430,51 @@ function wczytajZabudowę(indeks) {
   }
 
   const rokStr = wektoroweLata[indeks];
-  const nazwaPliku = `assets/vector/zabudowa_${rokStr}.geojson`;
+  const plikZabudowa1 = `assets/vector/zabudowa_${rokStr}.geojson`;
+  const plikZabudowa2 = `assets/vector/zabudowa2_${rokStr}.geojson`;
   const etykieta = `Zabudowa z roku ${layerNames[indeks].replace('Mapa z ', '')}`;
 
   document.getElementById('nazwa-zabudowa').textContent = etykieta;
   document.getElementById('suwak-zabudowa').value = indeks;
 
-  if (cacheGeoJSON[nazwaPliku]) {
-    aktualnaWarstwaZabudowy = cacheGeoJSON[nazwaPliku];
-    if (widocznaZabudowa) {
-      map.addLayer(aktualnaWarstwaZabudowy);
+  Promise.all([
+    cacheGeoJSON[plikZabudowa1]
+      ? Promise.resolve(cacheGeoJSON[plikZabudowa1])
+      : fetch(plikZabudowa1).then(r => r.ok ? r.json() : null).catch(() => null),
+    cacheGeoJSON[plikZabudowa2]
+      ? Promise.resolve(cacheGeoJSON[plikZabudowa2])
+      : fetch(plikZabudowa2).then(r => r.ok ? r.json() : null).catch(() => null)
+  ]).then(([daneZabudowa1, daneZabudowa2]) => {
+    const group = L.layerGroup();
+    let hasData = false;
+
+    if (daneZabudowa1) {
+      const lZabudowa1 = daneZabudowa1.type
+        ? L.geoJSON(daneZabudowa1, { style: stylZabudowy })
+        : daneZabudowa1;
+      if (!cacheGeoJSON[plikZabudowa1]) cacheGeoJSON[plikZabudowa1] = lZabudowa1;
+      group.addLayer(lZabudowa1);
+      hasData = true;
     }
-  } else {
-    fetch(nazwaPliku)
-      .then(response => {
-        if (!response.ok) throw new Error("Brak pliku");
-        return response.json();
-      })
-      .then(data => {
-        const layer = L.geoJSON(data, { style: stylZabudowy });
-        cacheGeoJSON[nazwaPliku] = layer;
-        if (parseInt(document.getElementById('suwak-zabudowa').value) === indeks) {
-          aktualnaWarstwaZabudowy = layer;
-          if (widocznaZabudowa) {
-            map.addLayer(aktualnaWarstwaZabudowy);
-          }
-        }
-      })
-      .catch(() => {
-        document.getElementById('nazwa-zabudowa').textContent = `Brak zabudowy (${rokStr})`;
-      });
-  }
+
+    if (daneZabudowa2) {
+      const lZabudowa2 = daneZabudowa2.type
+        ? L.geoJSON(daneZabudowa2, { style: stylZabudowy2 })
+        : daneZabudowa2;
+      if (!cacheGeoJSON[plikZabudowa2]) cacheGeoJSON[plikZabudowa2] = lZabudowa2;
+      group.addLayer(lZabudowa2);
+      hasData = true;
+    }
+
+    if (hasData && parseInt(document.getElementById('suwak-zabudowa').value) === indeks) {
+      aktualnaWarstwaZabudowy = group;
+      if (widocznaZabudowa) {
+        map.addLayer(aktualnaWarstwaZabudowy);
+      }
+    } else if (!hasData) {
+      document.getElementById('nazwa-zabudowa').textContent = `Brak zabudowy (${rokStr})`;
+    }
+  });
 }
 
 // Funkcja wczytująca komunikację dla danego indeksu

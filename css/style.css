@@ -253,20 +253,37 @@ body {
 }
 
 .guide-backdrop,
+.guide-spotlight,
+.guide-card {
+  position: fixed;
+}
+
+.guide-backdrop {
+  inset: 0;
+  z-index: 1100;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.guide-shade {
+  position: fixed;
+  display: block;
+  background: rgba(3, 7, 18, 0.65);
+  pointer-events: none;
+}
+
 .guide-spotlight {
   z-index: 1103;
   box-sizing: border-box;
-  border: 2px solid #bae6fd;
+  border: 2px solid #93c5fd;
   border-radius: 8px;
-  box-shadow: 0 0 0 3px #2563eb, 0 0 18px rgba(56, 189, 248, 0.55), 0 10px 28px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 3px #1d4ed8, 0 10px 28px rgba(0, 0, 0, 0.55);
   pointer-events: none;
   transition: left 180ms ease, top 180ms ease, width 180ms ease, height 180ms ease;
-  animation: guide-spotlight-pulse 1.35s ease-in-out infinite;
 }
 
 .geoportal-guide-shape.guide-focus {
   filter: drop-shadow(0 0 6px #38bdf8);
-  animation: guide-shape-pulse 1.25s ease-in-out infinite;
 }
 
 .leaflet-container.guide-focus {
@@ -276,17 +293,23 @@ body {
   outline-offset: -3px;
 }
 
-.leaflet-control-zoom.guide-focus,
+.leaflet-control-zoom.guide-focus {
+  position: relative;
+  z-index: 1105;
+  outline: 3px solid #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px #111827;
+}
+
 .leaflet-draw a.guide-focus,
 .leaflet-draw-edit-edit.guide-focus,
 .leaflet-draw-edit-remove.guide-focus,
 .print-button.guide-focus {
   position: relative;
   z-index: 1105;
-  outline: 3px solid #7dd3fc;
+  outline: 3px solid #38bdf8;
   outline-offset: 2px;
-  box-shadow: 0 0 0 3px #111827, 0 0 14px rgba(56, 189, 248, 0.85);
-  animation: guide-target-pulse 1.2s ease-in-out infinite;
+  box-shadow: 0 0 0 3px #111827;
 }
 
 .leaflet-draw.guide-focus {
@@ -295,19 +318,11 @@ body {
   border-radius: 4px;
   outline: 3px solid #38bdf8;
   outline-offset: 3px;
-  animation: guide-target-pulse 1.3s ease-in-out infinite;
 }
 
 .guide-focus-panel .panel-boczny {
   position: relative;
   z-index: 1102;
-}
-
-.sekcja-panelu.guide-focus input[type="range"] {
-  accent-color: #38bdf8;
-  border-radius: 999px;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35), 0 0 12px rgba(56, 189, 248, 0.7);
-  animation: guide-slider-pulse 1.25s ease-in-out infinite;
 }
 
 body.guide-focus-photo #map {
@@ -318,9 +333,8 @@ body.guide-focus-photo #map {
 .guide-focus-visibility .btn-toggle.guide-focus {
   position: relative;
   z-index: 1104;
-  border-color: #7dd3fc;
-  box-shadow: 0 0 0 4px #111827, 0 0 0 7px #2563eb, 0 0 16px rgba(56, 189, 248, 0.9);
-  animation: guide-toggle-pulse 1.15s ease-in-out infinite;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 4px #111827, 0 0 0 7px #2563eb;
 }
 
 .guide-focus-photo-close .leaflet-popup-pane {
@@ -337,8 +351,7 @@ body.guide-focus-photo #map {
 
 .guide-focus-photo-close .leaflet-popup-close-button.guide-focus {
   border-radius: 50%;
-  box-shadow: 0 0 0 3px #111827, 0 0 0 6px #38bdf8, 0 0 16px rgba(56, 189, 248, 0.95);
-  animation: guide-close-pulse 1.1s ease-in-out infinite;
+  box-shadow: 0 0 0 3px #111827, 0 0 0 6px #38bdf8;
 }
 
 .guide-focus-photo-target .leaflet-marker-pane {
@@ -352,72 +365,6 @@ body.guide-focus-photo #map {
   box-shadow: 0 0 0 7px rgba(56, 189, 248, 0.85);
   filter: drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 8px #2563eb);
   animation: guide-photo-marker-pulse 900ms ease-in-out infinite alternate;
-}
-
-@keyframes guide-spotlight-pulse {
-  0%, 100% {
-    border-color: #93c5fd;
-    box-shadow: 0 0 0 3px #1d4ed8, 0 0 10px rgba(56, 189, 248, 0.45), 0 10px 28px rgba(0, 0, 0, 0.55);
-    transform: scale(1);
-  }
-  50% {
-    border-color: #e0f2fe;
-    box-shadow: 0 0 0 5px #38bdf8, 0 0 24px rgba(56, 189, 248, 0.9), 0 12px 32px rgba(0, 0, 0, 0.65);
-    transform: scale(1.015);
-  }
-}
-
-@keyframes guide-target-pulse {
-  0%, 100% {
-    outline-color: #38bdf8;
-    box-shadow: 0 0 0 3px #111827, 0 0 8px rgba(56, 189, 248, 0.5);
-  }
-  50% {
-    outline-color: #f0f9ff;
-    box-shadow: 0 0 0 5px #111827, 0 0 20px rgba(56, 189, 248, 0.95);
-  }
-}
-
-@keyframes guide-toggle-pulse {
-  0%, 100% {
-    border-color: #38bdf8;
-    box-shadow: 0 0 0 3px #111827, 0 0 0 6px #2563eb, 0 0 8px rgba(56, 189, 248, 0.5);
-    transform: scale(1);
-  }
-  50% {
-    border-color: #f0f9ff;
-    box-shadow: 0 0 0 4px #111827, 0 0 0 8px #38bdf8, 0 0 22px rgba(56, 189, 248, 0.95);
-    transform: scale(1.08);
-  }
-}
-
-@keyframes guide-slider-pulse {
-  0%, 100% {
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35), 0 0 6px rgba(56, 189, 248, 0.45);
-  }
-  50% {
-    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.55), 0 0 16px rgba(56, 189, 248, 0.95);
-  }
-}
-
-@keyframes guide-close-pulse {
-  0%, 100% {
-    box-shadow: 0 0 0 3px #111827, 0 0 0 6px #38bdf8, 0 0 8px rgba(56, 189, 248, 0.6);
-    transform: scale(1);
-  }
-  50% {
-    box-shadow: 0 0 0 4px #111827, 0 0 0 8px #7dd3fc, 0 0 20px rgba(56, 189, 248, 1);
-    transform: scale(1.12);
-  }
-}
-
-@keyframes guide-shape-pulse {
-  0%, 100% {
-    filter: drop-shadow(0 0 4px #38bdf8);
-  }
-  50% {
-    filter: drop-shadow(0 0 12px #7dd3fc);
-  }
 }
 
 @keyframes guide-photo-marker-pulse {
@@ -707,10 +654,6 @@ body.guide-focus-photo #map {
   #btn-przewodnik,
   .guide-progress-track span,
   .guide-checklist li,
-  .guide-focus,
-  .sekcja-panelu.guide-focus input[type="range"],
-  .guide-focus-visibility .btn-toggle.guide-focus,
-  .guide-focus-photo-close .leaflet-popup-close-button.guide-focus,
   .leaflet-marker-icon.guide-photo-target {
     transition: none;
     animation: none;

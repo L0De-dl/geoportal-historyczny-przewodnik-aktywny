@@ -591,129 +591,203 @@ wczytajKomunikację(26);
 //oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
 //oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
 
-// --- OBSŁUGA WARSTWY ZE ZDJĘCIAMI DLA KAŻDEGO ROKU (1890 - 2026) ---
+// --- OBSŁUGA WARSTWY ZE ZDJĘCIAMI (TYLKO LATA Z ZDJĘCIAMI + WIELE ZDJĘĆ NA ROK) ---
 
 let widoczneZdjecia = true;
 let aktualnaWarstwaZdjec = null;
 
-// Baza markerów przypisana do konkretnych lat
+// Baza zdjęć przypisana do konkretnych lat.
+// Do każdego roku możesz dodać dowolną liczbę obiektów w tablicy [...].
+// Opcjonalnie możesz też dodać pole `opis: "..."`.
 const bazyZdjecDlaLat = {
-    // dworzec
-    1910: [
-      { lat: 52.94732122181164, lng: 17.30609284386365, tytul: "Dworzec", url: "assets/foto/dworzec-1910.jpg" }
-    ],
-    1911: [
-      { lat: 52.94732122181164, lng: 17.30609284386365, tytul: "Dworzec", url: "assets/foto/dworzec-1911.jpg" }
-    ],
-    1927: [
-      { lat: 52.94732122181164, lng: 17.30609284386365, tytul: "Dworzec", url: "assets/foto/dworzec-1927.jpg" }
-    ],
-    2010: [
-      { lat: 52.94732122181164, lng: 17.30609284386365, tytul: "Dworzec", url: "assets/foto/dworzec-2010.jpg" }
-    ],
-    2014: [
-      { lat: 52.94732122181164, lng: 17.30609284386365, tytul: "Dworzec", url: "assets/foto/dworzec-2014.jpg" }
-    ],
-    2020: [
-      { lat: 52.94732122181164, lng: 17.30609284386365, tytul: "Dworzec", url: "assets/foto/dworzec-2020.jpg" }
-    ],
-    2024: [
-      { lat: 52.94732122181164, lng: 17.30609284386365, tytul: "Dworzec", url: "assets/foto/dworzec-2024.jpg" }
-    ]
+  1900: [
+    { lat: 52.94376581050108, lng: 17.296246066673323, tytul: "Damłyn", url: "assets/foto/damlyn-1900.jpg" }
+  ],
+  1904: [
+    { lat: 52.94534467790994, lng: 17.302452921638945, tytul: "Klasztor", url: "assets/foto/klasztor-1904.jpg" }
+  ],
+  1905: [
+    { lat: 52.94534467790994, lng: 17.302452921638945, tytul: "Klasztor", url: "assets/foto/klasztor-1905.jpg" }
+  ],
+  1909: [
+    { lat: 52.94521914208285, lng: 17.303300196807143, tytul: "Policja", url: "assets/foto/policja-1909.jpg" }
+  ],
+  1910: [
+    { lat: 52.94732122181164, lng: 17.30609284386365, tytul: "Dworzec", url: "assets/foto/dworzec-1910.jpg" }
+  ],
+  1911: [
+    { lat: 52.94732122181164, lng: 17.30609284386365, tytul: "Dworzec", url: "assets/foto/dworzec-1911.jpg" },
+    { lat: 52.942166156456175, lng: 17.299605161321917, tytul: "Plebania", url: "assets/foto/plebania-1911.jpg" }
+  ],
+  1913: [
+    { lat: 52.94306734226453, lng: 17.30029338759628, tytul: "Stary Kościół", url: "assets/foto/kosciol-stary-1913.jpg" },
+    { lat: 52.942166156456175, lng: 17.299605161321917, tytul: "Plebania", url: "assets/foto/plebania-1913.jpg" }
+  ],
+  1926: [
+    { lat: 52.94306734226453, lng: 17.30029338759628, tytul: "Stary Kościół", url: "assets/foto/kosciol-stary--1926.jpg" }
+  ],
+  1927: [
+    { lat: 52.94732122181164, lng: 17.30609284386365, tytul: "Dworzec", url: "assets/foto/dworzec-1927.jpg" }
+  ],
+  1986: [
+    { lat: 52.940286941205315, lng: 17.30106645245918, tytul: "Przychodnia", url: "assets/foto/przychodnia-1986.jpg" }
+  ],
+  2003: [
+    { lat: 52.942166156456175, lng: 17.299605161321917, tytul: "Plebania", url: "assets/foto/plebania-2003.jpg" }
+  ],
+  2010: [
+    { lat: 52.94732122181164, lng: 17.30609284386365, tytul: "Dworzec", url: "assets/foto/dworzec-2010.jpg" }
+  ],
+  2011: [
+    { lat: 52.94322586802413, lng: 17.287084238761473, tytul: "Eden", url: "assets/foto/eden-2011.jpg" }
+  ],
+  2014: [
+    { lat: 52.94732122181164, lng: 17.30609284386365, tytul: "Dworzec", url: "assets/foto/dworzec-2014.jpg" }
+  ],
+  2020: [
+    { lat: 52.94732122181164, lng: 17.30609284386365, tytul: "Dworzec", url: "assets/foto/dworzec-2020.jpg" }
+  ],
+  2021: [
+    { lat: 52.94376581050108, lng: 17.296246066673323, tytul: "Damłyn", url: "assets/foto/damlyn-2021.jpg" }
+  ],
+  2024: [
+    { lat: 52.94732122181164, lng: 17.30609284386365, tytul: "Dworzec", url: "assets/foto/dworzec-2024.jpg" }
+  ]
 };
 
-function wczytajZdjeciaDlaRoku(rok) {
+// Tylko lata, które zawierają niepustą tablicę zdjęć, posortowane rosnąco
+const dostepneLataZdjec = Object.keys(bazyZdjecDlaLat)
+  .map(Number)
+  .filter(rok => Array.isArray(bazyZdjecDlaLat[rok]) && bazyZdjecDlaLat[rok].length > 0)
+  .sort((a, b) => a - b);
+
+const suwakZdjec = document.getElementById('suwak-zdjecia');
+const nazwaZdjeciaEl = document.getElementById('nazwa-zdjecia');
+
+function budujZawartoscPopupu(zdjecia, aktywnyIdx) {
+  const item = zdjecia[aktywnyIdx];
+  const opisHtml = item.opis
+    ? `<div style="margin-top: 6px; font-size: 12px; color: #444;">${item.opis}</div>`
+    : '';
+
+  const nawigacjaHtml = zdjecia.length > 1
+    ? `
+      <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 8px;">
+        <button type="button" class="popup-foto-prev" style="cursor: pointer; padding: 2px 8px;">◀</button>
+        <span style="font-size: 12px; font-weight: bold;">Zdjęcie ${aktywnyIdx + 1} / ${zdjecia.length}</span>
+        <button type="button" class="popup-foto-next" style="cursor: pointer; padding: 2px 8px;">▶</button>
+      </div>
+    `
+    : '';
+
+  return `
+    <div style="text-align: center; width: 650px; max-width: 100%;">
+      <b>${item.tytul}</b><br>
+      ${nawigacjaHtml}
+      <img src="${item.url}" alt="${item.tytul}" loading="lazy" style="width: 100%; height: auto; max-height: 600px; object-fit: contain; border-radius: 4px;" onerror="this.onerror=null; this.src='assets/icon/logo.png';">
+      ${opisHtml}
+    </div>
+  `;
+}
+
+function wczytajZdjeciaDlaIndeksu(indeks) {
   if (aktualnaWarstwaZdjec) {
     map.removeLayer(aktualnaWarstwaZdjec);
     aktualnaWarstwaZdjec = null;
   }
 
-  const etykieta = `Zdjęcia z roku ${rok}`;
-  document.getElementById('nazwa-zdjecia').textContent = etykieta;
-  document.getElementById('suwak-zdjecia').value = rok;
+  if (dostepneLataZdjec.length === 0) {
+    suwakZdjec.min = 0;
+    suwakZdjec.max = 0;
+    suwakZdjec.value = 0;
+    suwakZdjec.disabled = true;
+    nazwaZdjeciaEl.textContent = "Brak zdjęć";
+    return;
+  }
+
+  const bezpiecznyIndeks = Math.max(0, Math.min(indeks, dostepneLataZdjec.length - 1));
+  const rok = dostepneLataZdjec[bezpiecznyIndeks];
+  const zdjeciaWRoku = bazyZdjecDlaLat[rok];
+
+  suwakZdjec.disabled = false;
+  suwakZdjec.min = 0;
+  suwakZdjec.max = dostepneLataZdjec.length - 1;
+  suwakZdjec.value = bezpiecznyIndeks;
+  nazwaZdjeciaEl.textContent = `Zdjęcia z roku ${rok} (${zdjeciaWRoku.length})`;
 
   const group = L.layerGroup();
-  let znalezionoMarkerow = false;
-  const photoLocations = [];
+  const ikonaZdjecia = L.icon({
+    iconUrl: 'assets/icon/icon-01.png',
+    iconSize: [32, 32],
+    iconAnchor: [16, 32],
+    popupAnchor: [0, -32]
+  });
 
-  // Sprawdzamy, czy dla podanego roku istnieją zdjęcia w bazie
-  if (bazyZdjecDlaLat[rok]) {
-    const ikonaZdjecia = L.icon({
-      iconUrl: 'assets/icon/icon-01.png',
-      iconSize: [32, 32],
-      iconAnchor: [16, 32],
-      popupAnchor: [0, -32],
-      className: 'photo-marker'
+  // Grupowanie zdjęć po współrzędnych w danym roku
+  const grupyPoPozycji = new Map();
+  zdjeciaWRoku.forEach(item => {
+    const klucz = `${item.lat}_${item.lng}`;
+    if (!grupyPoPozycji.has(klucz)) {
+      grupyPoPozycji.set(klucz, { lat: item.lat, lng: item.lng, zdjecia: [] });
+    }
+    grupyPoPozycji.get(klucz).zdjecia.push(item);
+  });
+
+  grupyPoPozycji.forEach(wpis => {
+    const marker = L.marker([wpis.lat, wpis.lng], { icon: ikonaZdjecia });
+    let aktywneZdjecie = 0;
+
+    marker.bindPopup(() => budujZawartoscPopupu(wpis.zdjecia, aktywneZdjecie));
+
+    marker.on('popupopen', function(e) {
+      const popupEl = e.popup.getElement();
+      if (!popupEl || wpis.zdjecia.length <= 1) return;
+
+      const prevBtn = popupEl.querySelector('.popup-foto-prev');
+      const nextBtn = popupEl.querySelector('.popup-foto-next');
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          aktywneZdjecie = (aktywneZdjecie - 1 + wpis.zdjecia.length) % wpis.zdjecia.length;
+          e.popup.setContent(budujZawartoscPopupu(wpis.zdjecia, aktywneZdjecie));
+          marker.fire('popupopen', { popup: e.popup });
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          aktywneZdjecie = (aktywneZdjecie + 1) % wpis.zdjecia.length;
+          e.popup.setContent(budujZawartoscPopupu(wpis.zdjecia, aktywneZdjecie));
+          marker.fire('popupopen', { popup: e.popup });
+        });
+      }
     });
 
-    bazyZdjecDlaLat[rok].forEach(item => {
-      const marker = L.marker([item.lat, item.lng], { icon: ikonaZdjecia });
-      photoLocations.push([item.lat, item.lng]);
-      marker.on('popupopen', function () {
-        document.dispatchEvent(new CustomEvent('geoportal:photo-opened'));
-      });
-      marker.on('popupclose', function () {
-        document.dispatchEvent(new CustomEvent('geoportal:photo-closed'));
-      });
-      
-const popupContent = `
-  <div style="text-align: center; width: 650px; max-width: 100%;">
-    <b>${item.tytul}</b><br><br>
-    <img src="${item.url}" alt="${item.tytul}" loading="lazy" style="width: 100%; height: auto; max-height: 600px; object-fit: contain; border-radius: 4px;" onerror="this.onerror=null; this.src='assets/icon/logo.png';">
-  </div>
-`;
-      
-      marker.bindPopup(popupContent);
-      group.addLayer(marker);
-      znalezionoMarkerow = true;
-    });
-  }
+    group.addLayer(marker);
+  });
 
   aktualnaWarstwaZdjec = group;
   if (widoczneZdjecia) {
     map.addLayer(aktualnaWarstwaZdjec);
   }
-
-  if (!znalezionoMarkerow) {
-    document.getElementById('nazwa-zdjecia').textContent = `Brak zdjęć (${rok})`;
-  }
-
-  document.dispatchEvent(new CustomEvent('geoportal:photos-loaded', {
-    detail: {
-      year: rok,
-      hasPhotos: znalezionoMarkerow,
-      locations: photoLocations,
-      availableYears: Object.keys(bazyZdjecDlaLat).map(Number).sort(function (a, b) { return a - b; })
-    }
-  }));
 }
 
 // Event Listeners: Suwak Zdjęć
-document.getElementById('suwak-zdjecia').addEventListener('input', function(e) {
-  wczytajZdjeciaDlaRoku(parseInt(e.target.value));
-});
-
-document.addEventListener('geoportal:guide-prepare-photo', function() {
-  if (!widoczneZdjecia) {
-    widoczneZdjecia = true;
-    const toggleButton = document.getElementById('btn-toggle-zdjecia');
-    toggleButton.classList.remove('inactive');
-    toggleButton.classList.add('active');
-  }
-  wczytajZdjeciaDlaRoku(parseInt(document.getElementById('suwak-zdjecia').value));
+suwakZdjec.addEventListener('input', function(e) {
+  wczytajZdjeciaDlaIndeksu(parseInt(e.target.value, 10));
 });
 
 document.getElementById('btn-zdjecia-lewy').addEventListener('click', function() {
-  let rok = parseInt(document.getElementById('suwak-zdjecia').value);
-  if (rok > 1890) {
-    wczytajZdjeciaDlaRoku(rok - 1);
+  const idx = parseInt(suwakZdjec.value, 10);
+  if (idx > 0) {
+    wczytajZdjeciaDlaIndeksu(idx - 1);
   }
 });
 
 document.getElementById('btn-zdjecia-prawy').addEventListener('click', function() {
-  let rok = parseInt(document.getElementById('suwak-zdjecia').value);
-  if (rok < 2026) {
-    wczytajZdjeciaDlaRoku(rok + 1);
+  const idx = parseInt(suwakZdjec.value, 10);
+  if (idx < dostepneLataZdjec.length - 1) {
+    wczytajZdjeciaDlaIndeksu(idx + 1);
   }
 });
 
@@ -732,8 +806,8 @@ document.getElementById('btn-toggle-zdjecia').addEventListener('click', function
   }
 });
 
-// Uruchomienie domyślne suwaka zdjęć na rok 2026
-wczytajZdjeciaDlaRoku(2026);
+// Uruchomienie domyślne na najnowszy dostępny rok ze zdjęciami
+wczytajZdjeciaDlaIndeksu(dostepneLataZdjec.length - 1);
 
 // --- SYSTEM LOGOWANIA AKTYWNOŚCI UŻYTKOWNIKA DO CSV ---
 

@@ -46,32 +46,48 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 34px;
-  padding: 0 2px 8px;
-  border-bottom: 1px solid #eee;
-  color: #333;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f4f6f9;
+  border: 1px solid #dce3ec;
+  border-radius: 6px;
+}
+
+.przewodnik-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.przewodnik-etykieta {
   font-size: 13px;
   font-weight: bold;
-  letter-spacing: 0.2px;
+  color: #1a202c;
 }
 
-#btn-przewodnik {
-  width: 28px;
-  height: 28px;
-  border: 1px solid #d5e5ea;
-  border-radius: 50%;
-  background: #f3f9fa;
-  color: #287c83;
-  font: bold 16px Tahoma, sans-serif;
+.przewodnik-opis {
+  font-size: 11px;
+  color: #4a5568;
+}
+
+#btn-przewodnik.btn-przewodnik {
+  width: auto;
+  height: auto;
+  border: none;
+  border-radius: 4px;
+  background: #1976d2;
+  color: #ffffff;
+  padding: 6px 10px;
+  font: bold 12px Tahoma, sans-serif;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  white-space: nowrap;
+  transition: background 0.2s;
 }
 
-#btn-przewodnik:hover,
-#btn-przewodnik:focus-visible {
-  border-color: #287c83;
-  background: #e4f2f2;
-  color: #165f66;
+#btn-przewodnik.btn-przewodnik:hover,
+#btn-przewodnik.btn-przewodnik:focus-visible {
+  background: #1565c0;
+  color: #ffffff;
 }
 
 .sekcja-panelu {
@@ -640,5 +656,4 @@ body.guide-focus-photo #map {
     transition: none;
     animation: none;
   }
-}
 }

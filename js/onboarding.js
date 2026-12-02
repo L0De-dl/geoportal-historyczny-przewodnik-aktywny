@@ -383,8 +383,9 @@
     setDynamicFocus(action ? [action] : []);
   }
 
-  function focusDrawTools() {
-    setDynamicFocus(steps[4].focus.map(function (selector) {
+function focusDrawTools() {
+    const drawSelectors = Array.isArray(steps[5].focus) ? steps[5].focus : [];
+    setDynamicFocus(drawSelectors.map(function (selector) {
       return document.querySelector(selector);
     }).filter(Boolean));
   }

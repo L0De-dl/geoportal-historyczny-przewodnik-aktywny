@@ -12,6 +12,16 @@ map.on('dragend', function () {
   document.dispatchEvent(new Event('geoportal:map-panend'));
 });
 
+map.on('popupopen', function (e) {
+  if (e.popup && e.popup.getElement() && e.popup.getElement().querySelector('img')) {
+    document.dispatchEvent(new CustomEvent('geoportal:photo-opened'));
+  }
+});
+
+map.on('popupclose', function () {
+  document.dispatchEvent(new CustomEvent('geoportal:photo-closed'));
+});
+
 let zoomBeforeInteraction = map.getZoom();
 map.on('zoomstart', function () {
   zoomBeforeInteraction = map.getZoom();
@@ -770,6 +780,17 @@ function wczytajZdjeciaDlaIndeksu(indeks) {
   if (widoczneZdjecia) {
     map.addLayer(aktualnaWarstwaZdjec);
   }
+  
+  const locations = Array.from(grupyPoPozycji.values()).map(wpis => [wpis.lat, wpis.lng]);
+  document.dispatchEvent(new CustomEvent('geoportal:photos-loaded', {
+    detail: {
+      hasPhotos: zdjeciaWRoku.length > 0,
+      year: rok,
+      locations: locations,
+      availableYears: dostepneLataZdjec
+    }
+  }));
+  
 }
 
 // Event Listeners: Suwak Zdjęć

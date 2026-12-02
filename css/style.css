@@ -268,37 +268,37 @@ body {
 .guide-shade {
   position: fixed;
   display: block;
-  background: rgba(15, 23, 42, 0.48);
+  background: rgba(3, 7, 18, 0.65);
   pointer-events: none;
 }
 
 .guide-spotlight {
   z-index: 1103;
   box-sizing: border-box;
-  border: 2px solid #fff;
+  border: 2px solid #93c5fd;
   border-radius: 8px;
-  box-shadow: 0 0 0 3px #238b91, 0 8px 26px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 0 3px #1d4ed8, 0 10px 28px rgba(0, 0, 0, 0.55);
   pointer-events: none;
   transition: left 180ms ease, top 180ms ease, width 180ms ease, height 180ms ease;
 }
 
 .geoportal-guide-shape.guide-focus {
-  filter: drop-shadow(0 0 5px #168b89);
+  filter: drop-shadow(0 0 6px #38bdf8);
 }
 
 .leaflet-container.guide-focus {
   position: relative;
   z-index: 1101;
-  outline: 3px solid #168b89;
+  outline: 3px solid #38bdf8;
   outline-offset: -3px;
 }
 
 .leaflet-control-zoom.guide-focus {
   position: relative;
   z-index: 1105;
-  outline: 3px solid #168b89;
+  outline: 3px solid #38bdf8;
   outline-offset: 2px;
-  box-shadow: 0 0 0 3px #fff;
+  box-shadow: 0 0 0 3px #111827;
 }
 
 .leaflet-draw a.guide-focus,
@@ -307,16 +307,16 @@ body {
 .print-button.guide-focus {
   position: relative;
   z-index: 1105;
-  outline: 3px solid #168b89;
+  outline: 3px solid #38bdf8;
   outline-offset: 2px;
-  box-shadow: 0 0 0 3px #fff;
+  box-shadow: 0 0 0 3px #111827;
 }
 
 .leaflet-draw.guide-focus {
   position: relative;
   z-index: 1104;
   border-radius: 4px;
-  outline: 3px solid #168b89;
+  outline: 3px solid #38bdf8;
   outline-offset: 3px;
 }
 
@@ -333,8 +333,8 @@ body.guide-focus-photo #map {
 .guide-focus-visibility .btn-toggle.guide-focus {
   position: relative;
   z-index: 1104;
-  border-color: #187b82;
-  box-shadow: 0 0 0 4px #fff, 0 0 0 7px #238b91;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 4px #111827, 0 0 0 7px #2563eb;
 }
 
 .guide-focus-photo-close .leaflet-popup-pane {
@@ -351,7 +351,7 @@ body.guide-focus-photo #map {
 
 .guide-focus-photo-close .leaflet-popup-close-button.guide-focus {
   border-radius: 50%;
-  box-shadow: 0 0 0 3px #fff, 0 0 0 6px #238b91;
+  box-shadow: 0 0 0 3px #111827, 0 0 0 6px #38bdf8;
 }
 
 .guide-focus-photo-target .leaflet-marker-pane {
@@ -360,21 +360,21 @@ body.guide-focus-photo #map {
 
 .leaflet-marker-icon.guide-photo-target {
   border-radius: 50%;
-  outline: 3px solid #fff;
+  outline: 3px solid #ffffff;
   outline-offset: 4px;
-  box-shadow: 0 0 0 7px rgba(35, 139, 145, 0.9);
-  filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #238b91);
+  box-shadow: 0 0 0 7px rgba(56, 189, 248, 0.85);
+  filter: drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 8px #2563eb);
   animation: guide-photo-marker-pulse 900ms ease-in-out infinite alternate;
 }
 
 @keyframes guide-photo-marker-pulse {
   from {
-    box-shadow: 0 0 0 6px rgba(35, 139, 145, 0.8);
-    filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #238b91);
+    box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.75);
+    filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 5px #2563eb);
   }
   to {
-    box-shadow: 0 0 0 10px rgba(0, 191, 165, 0.9);
-    filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px #00bfa5);
+    box-shadow: 0 0 0 10px rgba(96, 165, 250, 0.95);
+    filter: drop-shadow(0 0 5px #ffffff) drop-shadow(0 0 10px #38bdf8);
   }
 }
 
@@ -389,13 +389,13 @@ body.guide-focus-photo #map {
 .guide-card {
   z-index: 1200;
   box-sizing: border-box;
-  width: min(360px, calc(100vw - 32px));
+  width: min(368px, calc(100vw - 32px));
   padding: 20px;
-  border: 1px solid #e3e9ec;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.24);
-  color: #28343a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background: #111827;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  color: #f3f4f6;
   font-family: Tahoma, sans-serif;
 }
 
@@ -414,28 +414,29 @@ body.guide-focus-photo #map {
 }
 
 .guide-progress {
-  color: #287c83;
+  color: #93c5fd;
   font-size: 11px;
   font-weight: bold;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
 }
 
 .guide-speak {
   width: 30px;
   height: 30px;
-  border: 1px solid #d5e5ea;
-  border-radius: 50%;
-  background: #f3f9fa;
-  color: #287c83;
+  border: 1px solid #374151;
+  border-radius: 6px;
+  background: #1f2937;
+  color: #f3f4f6;
   cursor: pointer;
   font-size: 15px;
+  transition: background 0.15s, border-color 0.15s;
 }
 
 .guide-speak:hover,
 .guide-speak:focus-visible {
-  border-color: #287c83;
-  background: #e4f2f2;
+  border-color: #60a5fa;
+  background: #273549;
 }
 
 .guide-speak[hidden] {
@@ -447,7 +448,7 @@ body.guide-focus-photo #map {
   margin: 0 0 15px;
   overflow: hidden;
   border-radius: 999px;
-  background: #e8eff0;
+  background: #1f2937;
 }
 
 .guide-progress-track span {
@@ -455,20 +456,20 @@ body.guide-focus-photo #map {
   width: 0;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #287c83, #43a885);
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
   transition: width 220ms ease;
 }
 
 .guide-card h2 {
-  margin: 0 0 16px;
-  color: #203238;
+  margin: 0 0 12px;
+  color: #f9fafb;
   font-size: 18px;
   line-height: 1.35;
 }
 
 .guide-card p {
   margin: 0;
-  color: #58686e;
+  color: #cbd5e1;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -478,18 +479,18 @@ body.guide-focus-photo #map {
   gap: 4px;
   margin-top: 12px;
   padding: 11px 12px;
-  border: 1px solid #cfe5df;
+  border: 1px solid #2b3b52;
   border-radius: 8px;
-  background: #f1f8f6;
-  color: #344f49;
+  background: #1a2436;
+  color: #e2e8f0;
   font-size: 13px;
   line-height: 1.5;
 }
 
 .guide-instruction strong {
-  color: #287c68;
+  color: #7dd3fc;
   font-size: 11px;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
 }
 
@@ -507,11 +508,11 @@ body.guide-focus-photo #map {
 
 .guide-checklist li {
   position: relative;
-  padding: 7px 9px 7px 31px;
-  border: 1px solid #e8edef;
+  padding: 7px 10px 7px 31px;
+  border: 1px solid #263142;
   border-radius: 7px;
-  background: #f8fafb;
-  color: #68777d;
+  background: #182030;
+  color: #94a3b8;
   font-size: 12px;
   line-height: 1.4;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
@@ -525,7 +526,7 @@ body.guide-focus-photo #map {
   width: 14px;
   height: 14px;
   place-items: center;
-  border: 1px solid #c8d4d7;
+  border: 1px solid #475569;
   border-radius: 50%;
   color: transparent;
   content: "";
@@ -534,75 +535,76 @@ body.guide-focus-photo #map {
 }
 
 .guide-checklist li.is-current {
-  border-color: #9dc9c6;
-  background: #eff8f6;
-  color: #245f61;
+  border-color: #3b82f6;
+  background: #1b2a44;
+  color: #eff6ff;
   font-weight: bold;
 }
 
 .guide-checklist li.is-current::before {
-  border: 4px solid #2f8985;
+  border: 4px solid #60a5fa;
 }
 
 .guide-checklist li.is-done {
-  border-color: #d7e9de;
-  background: #f1f8f3;
-  color: #3e7054;
+  border-color: #1e463a;
+  background: #142822;
+  color: #6ee7b7;
 }
 
 .guide-checklist li.is-done::before {
-  border-color: #32815a;
-  background: #32815a;
-  color: #fff;
+  border-color: #10b981;
+  background: #10b981;
+  color: #06281e;
   content: "✓";
 }
 
 .guide-status {
   min-height: 18px;
   margin-top: 12px;
-  color: #68777d;
+  color: #94a3b8;
   font-size: 12px;
   line-height: 1.5;
 }
 
 .guide-status.is-success {
-  color: #237b53;
+  color: #34d399;
   font-weight: bold;
 }
 
 .guide-card-actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
   margin-top: 14px;
 }
 
 .guide-next {
   min-height: 36px;
-  padding: 8px 12px;
+  padding: 8px 14px;
   border-radius: 6px;
   cursor: pointer;
   font: 12px Tahoma, sans-serif;
 }
 
 .guide-next {
-  border: 1px solid #287c83;
-  background: #287c83;
-  color: #fff;
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #ffffff;
   font-weight: bold;
+  transition: background 0.15s, border-color 0.15s;
 }
 
 .guide-next:hover:not(:disabled),
 .guide-next:focus-visible:not(:disabled) {
-  border-color: #1d686e;
-  background: #1d686e;
+  border-color: #1d4ed8;
+  background: #1d4ed8;
 }
 
 .guide-next:disabled {
-  border-color: #d7e0e2;
-  background: #edf1f2;
-  color: #7a898e;
+  border-color: #2b3544;
+  background: #1f2937;
+  color: #6b7280;
   cursor: not-allowed;
 }
 
@@ -629,8 +631,8 @@ body.guide-focus-photo #map {
     bottom: -20px;
     z-index: 1;
     padding: 8px 0;
-    background: #fff;
-    box-shadow: 0 -4px 10px rgba(15, 23, 42, 0.08);
+    background: #111827;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.5);
   }
 
   #map {
